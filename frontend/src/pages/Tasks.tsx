@@ -1,0 +1,251 @@
+import { useEffect, useState } from "react";
+import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
+import type { Task } from "../types";
+
+const statusLabel: Record<Task["status"], string> = {
+    Pending: "In Progress",
+    Completed: "Completed",
+    Overdue: "Overdue",
+};
+
+const statusClass: Record<Task["status"], string> = {
+    Pending: "status-pending",
+    Completed: "status-completed",
+    Overdue: "status-overdue",
+};
+
+const borderClass: Record<Task["status"], string> = {
+    Pending: "border-l-amber-500",
+    Completed: "border-l-green-500",
+    Overdue: "border-l-red-800",
+};
+
+type FormState = {
+    title: string;
+    description: string;
+    startDate: string;
+    deadline: string;
+};
+
+const emptyForm: FormState = { title: "", description: "", startDate: "", deadline: "" };
+
+export default function Tasks() {
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [showModal, setShowModal] = useState(false);
+    const [editing, setEditing] = useState<Task | null>(null);
+    const [form, setForm] = useState<FormState>(emptyForm);
+    const [filter, setFilter] = useState<Task["status"] | "All">("All");
+
+    const loadTasks = async () => {
+        const r = await getTasks();
+        setTasks(r.data);
+        setLoading(false);
+    };
+
+    useEffect(() => { loadTasks(); }, []);
+
+    const openCreate = () => {
+        setEditing(null);
+        setForm(emptyForm);
+        setShowModal(true);
+    };
+
+    const openEdit = (task: Task) => {
+        setEditing(task);
+        setForm({
+            title: task.title,
+            description: task.description ?? "",
+            startDate: task.startDate ? task.startDate.slice(0, 10) : "",
+            deadline: task.deadline ? task.deadline.slice(0, 10) : "",
+        });
+        setShowModal(true);
+    };
+
+    const handleSave = async () => {
+        const payload = {
+            title: form.title,
+            description: form.description || undefined,
+            startDate: form.startDate || undefined,
+            deadline: form.deadline || undefined,
+        };
+        if (editing) {
+            await updateTask(editing.id, payload);
+        } else {
+            await createTask(payload);
+        }
+        setShowModal(false);
+        loadTasks();
+    };
+
+    const handleComplete = async (task: Task) => {
+        const newStatus = task.status === "Completed" ? "Pending" : "Completed";
+        await updateTask(task.id, { status: newStatus });
+        loadTasks();
+    };
+
+    const handleDelete = async (id: number) => {
+        if (!confirm("Delete task?")) return;
+        await deleteTask(id);
+        loadTasks();
+    };
+
+    const filtered = filter === "All" ? tasks : tasks.filter((t) => t.status === filter);
+
+    return (
+        <div className="max-w-3xl mx-auto space-y-5">
+            <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-stone-800">Tasks</h2>
+                <button id="create-task-btn" onClick={openCreate} className="btn-primary">
+                    + Add
+                </button>
+            </div>
+
+            {/* Filter pills */}
+            <div className="flex gap-2 flex-wrap">
+                {(["All", "Pending", "Completed", "Overdue"] as const).map((s) => (
+                    <button
+                        key={s}
+                        onClick={() => setFilter(s)}
+                        className={`text-sm px-4 py-1.5 rounded-full border transition-all duration-200 ${filter === s
+                            ? "bg-accent text-white border-accent"
+                            : "border-card text-stone-600 hover:border-accent"
+                            }`}
+                    >
+                        {s === "All" ? "All" : statusLabel[s]}
+                    </button>
+                ))}
+            </div>
+
+            {loading ? (
+                <div className="text-center text-accent py-16">Loading...</div>
+            ) : filtered.length === 0 ? (
+                <div className="card text-center text-stone-400 py-12">
+                    No tasks. Click '+ Add' to create your first.
+                </div>
+            ) : (
+                <div className="space-y-3">
+                    {filtered.map((task) => (
+                        <div
+                            key={task.id}
+                            className={`card border-l-4 ${borderClass[task.status]} cursor-pointer hover:scale-[1.01] transition-transform duration-200`}
+                            onClick={() => openEdit(task)}
+                        >
+                            <div className="flex items-start justify-between gap-3">
+                                <div className="flex items-start gap-3 flex-1 min-w-0">
+                                    <button
+                                        id={`complete-${task.id}`}
+                                        onClick={(e) => { e.stopPropagation(); handleComplete(task); }}
+                                        className={`mt-0.5 w-5 h-5 rounded-full border-2 flex-shrink-0 transition-all duration-200 ${task.status === "Completed"
+                                            ? "bg-completed border-completed"
+                                            : "border-stone-300 hover:border-accent"
+                                            }`}
+                                    />
+                                    <div className="min-w-0">
+                                        <p
+                                            className={`font-medium text-stone-800 truncate ${task.status === "Completed" ? "line-through text-stone-400" : ""
+                                                }`}
+                                        >
+                                            {task.title}
+                                        </p>
+                                        {task.description && (
+                                            <p className="text-sm text-stone-500 truncate mt-0.5">{task.description}</p>
+                                        )}
+                                        {task.deadline && (
+                                            <p className="text-xs text-stone-400 mt-1">
+                                                Deadline: {new Date(task.deadline).toLocaleDateString("en-US")}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2 flex-shrink-0">
+                                    <span
+                                        className={`text-xs px-2.5 py-1 rounded-full font-medium ${statusClass[task.status]}`}
+                                    >
+                                        {statusLabel[task.status]}
+                                    </span>
+                                    <button
+                                        id={`delete-${task.id}`}
+                                        onClick={(e) => { e.stopPropagation(); handleDelete(task.id); }}
+                                        className="text-stone-300 hover:text-overdue transition-colors p-1"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Modal */}
+            {showModal && (
+                <div
+                    className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+                    onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
+                >
+                    <div className="bg-bg rounded-2xl p-6 w-full max-w-md shadow-2xl">
+                        <h3 className="text-lg font-semibold text-stone-800 mb-4">
+                            {editing ? "Edit task" : "New task"}
+                        </h3>
+
+                        <div className="space-y-3">
+                            <div>
+                                <label className="block text-sm font-medium text-stone-600 mb-1">Title *</label>
+                                <input
+                                    id="task-title"
+                                    className="input"
+                                    placeholder="Task title"
+                                    value={form.title}
+                                    onChange={(e) => setForm({ ...form, title: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-stone-600 mb-1">Description</label>
+                                <textarea
+                                    id="task-desc"
+                                    className="input resize-none"
+                                    rows={3}
+                                    placeholder="Description (optional)"
+                                    value={form.description}
+                                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                                />
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label className="block text-sm font-medium text-stone-600 mb-1">Start date</label>
+                                    <input
+                                        id="task-start"
+                                        type="date"
+                                        className="input"
+                                        value={form.startDate}
+                                        onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-stone-600 mb-1">Deadline</label>
+                                    <input
+                                        id="task-deadline"
+                                        type="date"
+                                        className="input"
+                                        value={form.deadline}
+                                        onChange={(e) => setForm({ ...form, deadline: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex gap-3 mt-5">
+                            <button id="save-task" onClick={handleSave} disabled={!form.title} className="btn-primary flex-1">
+                                Save
+                            </button>
+                            <button onClick={() => setShowModal(false)} className="btn-ghost flex-1">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}

@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F5E6D3;
+  --color-card: #E8C9A0;
+  --color-accent: #C68642;
+  --color-overdue: #7B2D26;
+  --color-completed: #4CAF50;
+  --color-pending: #C68642;
+  --color-sidebar: #D4A574;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --animate-duration-300: 300ms;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F5E6D3;
+    color: #2D1B0E;
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #E8C9A0;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C68642;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-amber-700 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent/50 shadow-md;
+  }
+
+  .btn-danger {
+    @apply bg-overdue text-white font-semibold px-4 py-2 rounded-xl hover:bg-red-900 active:scale-95 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-accent font-medium px-4 py-2 rounded-xl hover:bg-card active:scale-95 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-card rounded-2xl p-5 shadow-md hover:shadow-lg transition-shadow duration-300;
+  }
+
+  .input {
+    @apply w-full bg-bg border border-card rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all duration-200;
+  }
+
+  .status-pending {
+    @apply bg-amber-100 text-amber-800 border border-amber-300;
+  }
+
+  .status-completed {
+    @apply bg-green-100 text-green-800 border border-green-300;
+  }
+
+  .status-overdue {
+    @apply bg-red-100 text-red-800 border border-red-300;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-accent/20 hover:text-accent transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-link.active {
+    @apply bg-accent text-white;
+  }
+}
+
+/* ── Sidebar hover-reveal mechanics ── */
+.sidebar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+}
+
+/* 8px dark border trigger strip */
+.trigger-strip {
+  width: 8px;
+  height: 100%;
+  background: rgba(100, 60, 20, 0.25);
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.sidebar-wrapper:hover .trigger-strip {
+  background: rgba(198, 134, 66, 0.4);
+}
+
+/* Sidebar panel: slides in from the left */
+.sidebar-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 220px;
+  background: #EDD5B0;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-212px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-right: 1px solid rgba(198, 134, 66, 0.3);
+}
+
+.sidebar-wrapper:hover .sidebar-panel {
+  transform: translateX(0);
+}
+
+/* Push main content so it doesn't hide behind the 8px strip */
+body>#root>.flex>.flex-col {
+  margin-left: 8px;
+}
+
+@media (max-width: 640px) {
+  .sidebar-panel {
+    width: 200px;
+  }
+}
