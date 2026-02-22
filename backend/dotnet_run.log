@@ -1662,3 +1662,513 @@ info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
       FROM "Tasks" AS "t"
       WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."Id", "u"."CreatedAt", "u"."PasswordHash", "u"."Username"
+      FROM "Users" AS "u"
+      WHERE "u"."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."Id", "u"."CreatedAt", "u"."PasswordHash", "u"."Username"
+      FROM "Users" AS "u"
+      WHERE "u"."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__username_0='?' (Size = 10)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."Id", "u"."CreatedAt", "u"."PasswordHash", "u"."Username"
+      FROM "Users" AS "u"
+      WHERE "u"."Username" = @__username_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__userId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."Id" = @__id_0 AND "t"."UserId" = @__userId_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 9), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Tasks" SET "Status" = @p0, "UpdatedAt" = @p1
+      WHERE "Id" = @p2
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__userId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."Id" = @__id_0 AND "t"."UserId" = @__userId_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 7), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Tasks" SET "Status" = @p0, "UpdatedAt" = @p1
+      WHERE "Id" = @p2
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__userId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."Id" = @__id_0 AND "t"."UserId" = @__userId_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 9), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Tasks" SET "Status" = @p0, "UpdatedAt" = @p1
+      WHERE "Id" = @p2
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__userId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."Id" = @__id_0 AND "t"."UserId" = @__userId_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 7), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Tasks" SET "Status" = @p0, "UpdatedAt" = @p1
+      WHERE "Id" = @p2
+      RETURNING 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."Attestation1", "s"."Attestation2", "s"."CreatedAt", "s"."ExamGrade", "s"."LabGradesJson", "s"."Name", "s"."TotalLabs", "s"."UserId"
+      FROM "Subjects" AS "s"
+      WHERE "s"."UserId" = @__userId_0
+      ORDER BY "s"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."Id", "u"."CreatedAt", "u"."PasswordHash", "u"."Username"
+      FROM "Users" AS "u"
+      WHERE "u"."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "u"."Id", "u"."CreatedAt", "u"."PasswordHash", "u"."Username"
+      FROM "Users" AS "u"
+      WHERE "u"."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+      ORDER BY "t"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "n"."Id", "n"."Content", "n"."CreatedAt", "n"."Title", "n"."UserId"
+      FROM "Notes" AS "n"
+      WHERE "n"."UserId" = @__userId_0
+      ORDER BY "n"."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "t"."Id", "t"."CreatedAt", "t"."Deadline", "t"."Description", "t"."StartDate", "t"."Status", "t"."Title", "t"."UpdatedAt", "t"."UserId"
+      FROM "Tasks" AS "t"
+      WHERE "t"."UserId" = @__userId_0
