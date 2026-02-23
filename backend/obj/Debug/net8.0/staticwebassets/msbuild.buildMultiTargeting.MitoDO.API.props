@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../build/MitoDO.API.props" />
-</Project>
