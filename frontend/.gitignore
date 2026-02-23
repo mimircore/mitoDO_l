@@ -1,30 +1,31 @@
-# Logs
-logs
-*.log
+# =========================
+# FRONTEND (Node.js / Vite)
+# =========================
+node_modules/
+dist/
+dist-ssr/
+*.local
+coverage/
+
+# NPM/Yarn/PNPM Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# =========================
+# BACKEND (.NET)
+# =========================
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+*.userprefs
+*.user
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-
-# SQLite
+# =========================
+# DATABASES (SQLite)
+# =========================
 *.db
 *.db-shm
 *.db-wal
@@ -32,6 +33,28 @@ dist-ssr
 *.sqlite-shm
 *.sqlite-wal
 
-# Логи
+# =========================
+# ENVIRONMENT & SECRETS
+# =========================
+.env
+.env.*.local
+appsettings.Development.json
+appsettings.user.json
+
+# =========================
+# LOGS
+# =========================
 *.log
-dotnet_run.log*.db
+
+# =========================
+# EDITORS & OS
+# =========================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sw?
