@@ -75,8 +75,19 @@ public class TasksService
 
         if (dto.Status.HasValue)
             task.Status = dto.Status.Value;
-        else if (task.Deadline.HasValue && task.Deadline.Value < DateTime.UtcNow && task.Status == TaskStatus.Pending)
-            task.Status = TaskStatus.Overdue;
+
+        if (task.Status != TaskStatus.Completed)
+        {
+            task.CompletedAt = null;
+            if (task.Deadline.HasValue && task.Deadline.Value < DateTime.UtcNow)
+                task.Status = TaskStatus.Overdue;
+            else
+                task.Status = TaskStatus.Pending;
+        }
+        else if (!task.CompletedAt.HasValue)
+        {
+            task.CompletedAt = DateTime.UtcNow;
+        }
 
         task.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();

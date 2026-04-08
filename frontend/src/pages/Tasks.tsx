@@ -56,8 +56,8 @@ export default function Tasks() {
         setForm({
             title: task.title,
             description: task.description ?? "",
-            startDate: task.startDate ? task.startDate.slice(0, 10) : "",
-            deadline: task.deadline ? task.deadline.slice(0, 10) : "",
+            startDate: task.startDate ? task.startDate.slice(0, 16) : "",
+            deadline: task.deadline ? task.deadline.slice(0, 16) : "",
         });
         setShowModal(true);
     };
@@ -152,9 +152,14 @@ export default function Tasks() {
                                             <p className="text-sm text-stone-500 truncate mt-0.5">{task.description}</p>
                                         )}
                                         {task.deadline && (
-                                            <p className="text-xs text-stone-400 mt-1">
-                                                Deadline: {new Date(task.deadline).toLocaleDateString("en-US")}
-                                            </p>
+                                            <div className="text-xs text-stone-400 mt-1 flex flex-wrap gap-2">
+                                                <span>Deadline: {new Date(task.deadline).toLocaleString("en-US", { dateStyle: "short", timeStyle: "short" })}</span>
+                                                {task.status === "Completed" && task.completedAt && (
+                                                    <span className="text-completed">
+                                                        (Closed: {new Date(task.completedAt).toLocaleString("en-US", { dateStyle: "short", timeStyle: "short" })})
+                                                    </span>
+                                                )}
+                                            </div>
                                         )}
                                     </div>
                                 </div>
@@ -184,7 +189,7 @@ export default function Tasks() {
                     className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
                     onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
                 >
-                    <div className="bg-bg rounded-2xl p-6 w-full max-w-md shadow-2xl">
+                    <div className="bg-bg rounded-2xl p-6 w-full max-w-lg shadow-2xl">
                         <h3 className="text-lg font-semibold text-stone-800 mb-4">
                             {editing ? "Edit task" : "New task"}
                         </h3>
@@ -216,7 +221,7 @@ export default function Tasks() {
                                     <label className="block text-sm font-medium text-stone-600 mb-1">Start date</label>
                                     <input
                                         id="task-start"
-                                        type="date"
+                                        type="datetime-local"
                                         className="input"
                                         value={form.startDate}
                                         onChange={(e) => setForm({ ...form, startDate: e.target.value })}
@@ -226,7 +231,7 @@ export default function Tasks() {
                                     <label className="block text-sm font-medium text-stone-600 mb-1">Deadline</label>
                                     <input
                                         id="task-deadline"
-                                        type="date"
+                                        type="datetime-local"
                                         className="input"
                                         value={form.deadline}
                                         onChange={(e) => setForm({ ...form, deadline: e.target.value })}
