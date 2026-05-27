@@ -30,7 +30,7 @@ export default function Dashboard() {
     return (
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-stone-800">Dashboard</h2>
+                <h2 className="text-2xl font-bold text-primary">Dashboard</h2>
                 <Link to="/tasks" className="btn-primary text-sm py-2 px-4">
                     + New Task
                 </Link>
@@ -38,7 +38,7 @@ export default function Dashboard() {
 
             {/* Stats cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <StatCard label="Total tasks" value={total} color="text-stone-700" />
+                <StatCard label="Total tasks" value={total} color="text-primary" />
                 <StatCard label="In Progress" value={data.pending} color="text-amber-700" dot="bg-pending" />
                 <StatCard label="Completed" value={data.completed} color="text-green-700" dot="bg-completed" />
                 <StatCard label="Overdue" value={data.overdue} color="text-overdue" dot="bg-overdue" />
@@ -46,11 +46,11 @@ export default function Dashboard() {
 
             {/* Chart */}
             <div className="card">
-                <h3 className="text-base font-semibold text-stone-700 mb-4">
+                <h3 className="text-base font-semibold text-primary mb-4">
                     Progress (last 30 days)
                 </h3>
                 {data.weeklyProgress.length === 0 ? (
-                    <p className="text-stone-400 text-sm text-center py-8">
+                    <p className="text-muted text-sm text-center py-8">
                         No data to display. Complete some tasks!
                     </p>
                 ) : (
@@ -103,7 +103,7 @@ function StatCard({
         <div className="card flex flex-col gap-1">
             <div className="flex items-center gap-2">
                 {dot && <span className={`w-2.5 h-2.5 rounded-full ${dot}`} />}
-                <span className="text-xs text-stone-500">{label}</span>
+                <span className="text-xs text-secondary">{label}</span>
             </div>
             <span className={`text-3xl font-bold ${color}`}>{value}</span>
         </div>
@@ -129,8 +129,8 @@ function QuickLink({
             <div className="flex items-center gap-3">
                 <span className="text-2xl">{icon}</span>
                 <div>
-                    <p className="font-semibold text-stone-700">{label}</p>
-                    <p className="text-xs text-stone-400">{desc}</p>
+                    <p className="font-semibold text-primary">{label}</p>
+                    <p className="text-xs text-muted">{desc}</p>
                 </div>
             </div>
         </Link>

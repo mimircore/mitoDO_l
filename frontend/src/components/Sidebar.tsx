@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 
 const links = [
     { to: "/", label: "Dashboard", icon: "⊞" },
@@ -14,6 +15,7 @@ const links = [
 export default function Sidebar() {
     const { logout } = useAuth();
     const navigate = useNavigate();
+    const { theme, toggleTheme } = useTheme();
 
     const handleLogout = () => {
         logout();
@@ -32,7 +34,7 @@ export default function Sidebar() {
                     <h1 className="text-xl font-bold text-accent tracking-tight">
                         mitoDO
                     </h1>
-                    <p className="text-xs text-stone-500 mt-0.5">personal tracker</p>
+                    <p className="text-xs text-secondary mt-0.5">personal tracker</p>
                 </div>
 
                 {/* Nav links */}
@@ -52,11 +54,16 @@ export default function Sidebar() {
                     ))}
                 </nav>
 
-                {/* Logout */}
-                <div className="px-3 py-4 border-t border-accent/20">
+                {/* Theme toggle + Logout */}
+                <div className="px-3 py-4 border-t space-y-1" style={{ borderColor: "var(--sidebar-border)" }}>
+                    <button onClick={toggleTheme} className="theme-toggle">
+                        <span>{theme === "light" ? "☕" : "☀️"}</span>
+                        <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
+                    </button>
                     <button
                         onClick={handleLogout}
-                        className="sidebar-link w-full text-overdue hover:bg-overdue/10 hover:text-overdue"
+                        className="sidebar-link w-full"
+                        style={{ color: "var(--overdue, #7B2D26)" }}
                     >
                         <span className="text-base w-5">⏻</span>
                         <span>Logout</span>

@@ -25,6 +25,7 @@ namespace MitoDO.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
+                        .HasMaxLength(10000)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CreatedAt")
@@ -32,6 +33,7 @@ namespace MitoDO.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("UserId")
@@ -42,6 +44,32 @@ namespace MitoDO.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Notes");
+                });
+
+            modelBuilder.Entity("MitoDO.Models.Semester", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Semesters");
                 });
 
             modelBuilder.Entity("MitoDO.Models.Subject", b =>
@@ -62,13 +90,23 @@ namespace MitoDO.Migrations
                     b.Property<float?>("ExamGrade")
                         .HasColumnType("REAL");
 
+                    b.Property<float?>("GoalGrade")
+                        .HasColumnType("REAL");
+
+                    b.Property<float?>("IndividualGrade")
+                        .HasColumnType("REAL");
+
                     b.Property<string>("LabGradesJson")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(200)
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("SemesterId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("TotalLabs")
                         .HasColumnType("INTEGER");
@@ -77,6 +115,8 @@ namespace MitoDO.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SemesterId");
 
                     b.HasIndex("UserId");
 
@@ -162,13 +202,31 @@ namespace MitoDO.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MitoDO.Models.Subject", b =>
+            modelBuilder.Entity("MitoDO.Models.Semester", b =>
                 {
                     b.HasOne("MitoDO.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("MitoDO.Models.Subject", b =>
+                {
+                    b.HasOne("MitoDO.Models.Semester", "Semester")
+                        .WithMany("Subjects")
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("MitoDO.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Semester");
 
                     b.Navigation("User");
                 });
@@ -182,6 +240,11 @@ namespace MitoDO.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("MitoDO.Models.Semester", b =>
+                {
+                    b.Navigation("Subjects");
                 });
 
             modelBuilder.Entity("MitoDO.Models.User", b =>

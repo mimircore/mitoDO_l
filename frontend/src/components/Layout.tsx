@@ -13,17 +13,20 @@ export default function Layout() {
     };
 
     return (
-        <div className="flex min-h-screen bg-bg">
+        <div className="flex min-h-screen" style={{ backgroundColor: "var(--bg)", color: "var(--text-primary)" }}>
             <Sidebar />
             <div className="flex flex-col flex-1 min-w-0 ml-0 transition-all duration-300">
                 {/* Header */}
                 <header className="px-6 pt-6 flex justify-between items-center">
                     <Link to="/" className="inline-block transition-transform hover:scale-105 active:scale-95">
-                        <h1 className="text-4xl font-bold text-accent">mitoDO</h1>
+                        <h1 className="text-4xl font-bold" style={{ color: "var(--accent)" }}>mitoDO</h1>
                     </Link>
                     <button
                         onClick={handleLogout}
-                        className="text-stone-500 hover:text-overdue font-medium px-4 py-2 rounded-xl hover:bg-overdue/10 transition-all duration-200"
+                        className="font-medium px-4 py-2 rounded-xl transition-all duration-200"
+                        style={{ color: "var(--text-muted)" }}
+                        onMouseEnter={e => { (e.target as HTMLElement).style.color = "#7B2D26"; }}
+                        onMouseLeave={e => { (e.target as HTMLElement).style.color = "var(--text-muted)"; }}
                     >
                         Log out
                     </button>

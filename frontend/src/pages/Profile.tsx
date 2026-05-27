@@ -45,7 +45,7 @@ export default function Profile() {
 
     return (
         <div className="max-w-md mx-auto space-y-6">
-            <h2 className="text-2xl font-bold text-stone-800">Profile</h2>
+            <h2 className="text-2xl font-bold text-primary">Profile</h2>
 
             {/* User info */}
             {profile && (
@@ -55,8 +55,8 @@ export default function Profile() {
                             {profile.username[0].toUpperCase()}
                         </div>
                         <div>
-                            <p className="text-lg font-semibold text-stone-800">{profile.username}</p>
-                            <p className="text-xs text-stone-400">
+                            <p className="text-lg font-semibold text-primary">{profile.username}</p>
+                            <p className="text-xs text-muted">
                                 Account created: {new Date(profile.createdAt).toLocaleDateString("en-US")}
                             </p>
                         </div>
@@ -66,7 +66,7 @@ export default function Profile() {
 
             {/* Change password */}
             <div className="card">
-                <h3 className="text-base font-semibold text-stone-700 mb-4">Change password</h3>
+                <h3 className="text-base font-semibold text-primary mb-4">Change password</h3>
 
                 {msg && (
                     <div
@@ -81,7 +81,7 @@ export default function Profile() {
 
                 <form onSubmit={handleChangePassword} className="space-y-3">
                     <div>
-                        <label className="block text-sm font-medium text-stone-600 mb-1">Current password</label>
+                        <label className="block text-sm font-medium text-secondary mb-1">Current password</label>
                         <input
                             id="current-password"
                             type="password"
@@ -92,7 +92,7 @@ export default function Profile() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-stone-600 mb-1">New password</label>
+                        <label className="block text-sm font-medium text-secondary mb-1">New password</label>
                         <input
                             id="new-password"
                             type="password"
@@ -104,7 +104,7 @@ export default function Profile() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-stone-600 mb-1">Confirm new password</label>
+                        <label className="block text-sm font-medium text-secondary mb-1">Confirm new password</label>
                         <input
                             id="confirm-password"
                             type="password"

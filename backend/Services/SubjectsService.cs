@@ -1,12 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using MitoDO.Data;
+using MitoDO.Dtos;
 using MitoDO.Models;
 using System.Text.Json;
 
 namespace MitoDO.Services;
-
-public record CreateSubjectDto(string Name, int TotalLabs);
-public record UpdateSubjectDto(string? Name, int? TotalLabs, string? LabGradesJson, float? Attestation1, float? Attestation2, float? ExamGrade);
 
 public class SubjectsService
 {
@@ -25,6 +23,14 @@ public class SubjectsService
             .ToListAsync();
     }
 
+    public async Task<List<Subject>> GetBySemesterAsync(int userId, int semesterId)
+    {
+        return await _db.Subjects
+            .Where(s => s.UserId == userId && s.SemesterId == semesterId)
+            .OrderByDescending(s => s.CreatedAt)
+            .ToListAsync();
+    }
+
     public async Task<Subject> CreateAsync(int userId, CreateSubjectDto dto)
     {
         // default empty array with the length of TotalLabs
@@ -36,6 +42,7 @@ public class SubjectsService
             Name = dto.Name,
             TotalLabs = dto.TotalLabs,
             LabGradesJson = JsonSerializer.Serialize(initialLabGrades),
+            SemesterId = dto.SemesterId,
             CreatedAt = DateTime.UtcNow
         };
 
@@ -86,7 +93,9 @@ public class SubjectsService
         // Let's assume the frontend sends the exact complete state when updating grades.
         subject.Attestation1 = dto.Attestation1;
         subject.Attestation2 = dto.Attestation2;
+        subject.IndividualGrade = dto.IndividualGrade;
         subject.ExamGrade = dto.ExamGrade;
+        subject.GoalGrade = dto.GoalGrade;
 
         await _db.SaveChangesAsync();
         return subject;

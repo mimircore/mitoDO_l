@@ -17,10 +17,14 @@ builder.Services.AddScoped<TasksService>();
 builder.Services.AddScoped<NotesService>();
 builder.Services.AddScoped<AnalyticsService>();
 builder.Services.AddScoped<SubjectsService>();
+builder.Services.AddScoped<SemestersService>();
 
 // JWT Auth
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-var secret = jwtSettings["Secret"]!;
+// Secret: env variable takes priority over appsettings (safer for production)
+var secret = Environment.GetEnvironmentVariable("JWT_SECRET")
+             ?? jwtSettings["Secret"]
+             ?? throw new InvalidOperationException("JWT secret is not configured.");
 var key = Encoding.UTF8.GetBytes(secret);
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -73,6 +77,20 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors();
+
+// Security headers
+app.Use(async (ctx, next) =>
+{
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    ctx.Response.Headers["X-Frame-Options"] = "DENY";
+    ctx.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    ctx.Response.Headers["X-Permitted-Cross-Domain-Policies"] = "none";
+    await next();
+});
+
+if (!app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

@@ -47,13 +47,25 @@ export interface Subject {
     labGradesJson: string; // serialized JSON array
     attestation1: number | null;
     attestation2: number | null;
+    individualGrade: number | null;
     examGrade: number | null;
+    goalGrade: number | null;
+    semesterId: number | null;
+    createdAt: string;
+}
+
+export interface Semester {
+    id: number;
+    userId: number;
+    name: string;
+    isArchived: boolean;
     createdAt: string;
 }
 
 export interface CreateSubjectDto {
     name: string;
     totalLabs: number;
+    semesterId?: number | null;
 }
 
 export interface UpdateSubjectDto {
@@ -62,5 +74,17 @@ export interface UpdateSubjectDto {
     labGradesJson?: string;
     attestation1?: number | null;
     attestation2?: number | null;
+    individualGrade?: number | null;
     examGrade?: number | null;
+    semesterId?: number | null;
+    goalGrade?: number | null;
+}
+
+export interface CreateSemesterDto {
+    name: string;
+}
+
+export interface UpdateSemesterDto {
+    name?: string;
+    isArchived?: boolean;
 }

@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<TaskItem> Tasks => Set<TaskItem>();
     public DbSet<Note> Notes => Set<Note>();
     public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<Semester> Semesters => Set<Semester>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,12 +42,26 @@ public class AppDbContext : DbContext
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
+        modelBuilder.Entity<Semester>(entity =>
+        {
+            entity.HasOne(sem => sem.User)
+                  .WithMany()
+                  .HasForeignKey(sem => sem.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
         modelBuilder.Entity<Subject>(entity =>
         {
             entity.HasOne(s => s.User)
                   .WithMany()
                   .HasForeignKey(s => s.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(s => s.Semester)
+                  .WithMany(sem => sem.Subjects)
+                  .HasForeignKey(s => s.SemesterId)
+                  .OnDelete(DeleteBehavior.SetNull)
+                  .IsRequired(false);
         });
     }
 

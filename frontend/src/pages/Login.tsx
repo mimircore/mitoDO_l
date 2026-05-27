@@ -33,11 +33,11 @@ export default function Login() {
                 {/* Logo */}
                 <div className="text-center mb-8">
                     <h1 className="text-4xl font-bold text-accent mb-1">mitoDO</h1>
-                    <p className="text-stone-500 text-sm">personal task and productivity tracker</p>
+                    <p className="text-secondary text-sm">personal task and productivity tracker</p>
                 </div>
 
                 <div className="card">
-                    <h2 className="text-xl font-semibold text-stone-800 mb-6">Log In</h2>
+                    <h2 className="text-xl font-semibold text-primary mb-6">Log In</h2>
 
                     {error && (
                         <div className="bg-red-100 border border-red-300 text-red-700 text-sm rounded-xl px-4 py-3 mb-4">
@@ -47,7 +47,7 @@ export default function Login() {
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-stone-600 mb-1">
+                            <label className="block text-sm font-medium text-secondary mb-1">
                                 Username
                             </label>
                             <input
@@ -62,7 +62,7 @@ export default function Login() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-stone-600 mb-1">
+                            <label className="block text-sm font-medium text-secondary mb-1">
                                 Password
                             </label>
                             <input
@@ -86,7 +86,7 @@ export default function Login() {
                         </button>
                     </form>
 
-                    <p className="text-center text-sm text-stone-500 mt-5">
+                    <p className="text-center text-sm text-secondary mt-5">
                         Don't have an account?{" "}
                         <Link to="/register" className="text-accent font-medium hover:underline">
                             Sign up

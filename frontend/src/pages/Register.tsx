@@ -37,11 +37,11 @@ export default function Register() {
             <div className="w-full max-w-md">
                 <div className="text-center mb-8">
                     <h1 className="text-4xl font-bold text-accent mb-1">mitoDO</h1>
-                    <p className="text-stone-500 text-sm">personal task and productivity tracker</p>
+                    <p className="text-secondary text-sm">personal task and productivity tracker</p>
                 </div>
 
                 <div className="card">
-                    <h2 className="text-xl font-semibold text-stone-800 mb-6">Sign Up</h2>
+                    <h2 className="text-xl font-semibold text-primary mb-6">Sign Up</h2>
 
                     {error && (
                         <div className="bg-red-100 border border-red-300 text-red-700 text-sm rounded-xl px-4 py-3 mb-4">
@@ -51,7 +51,7 @@ export default function Register() {
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-stone-600 mb-1">
+                            <label className="block text-sm font-medium text-secondary mb-1">
                                 Username
                             </label>
                             <input
@@ -65,11 +65,11 @@ export default function Register() {
                                 title="Only latin letters, digits, and _. 3 to 50 characters."
                                 required
                             />
-                            <p className="text-xs text-stone-400 mt-1">Latin letters, digits, and _ (3–50 chars)</p>
+                            <p className="text-xs text-muted mt-1">Latin letters, digits, and _ (3–50 chars)</p>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-stone-600 mb-1">
+                            <label className="block text-sm font-medium text-secondary mb-1">
                                 Password
                             </label>
                             <input
@@ -85,7 +85,7 @@ export default function Register() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-stone-600 mb-1">
+                            <label className="block text-sm font-medium text-secondary mb-1">
                                 Confirm password
                             </label>
                             <input
@@ -109,7 +109,7 @@ export default function Register() {
                         </button>
                     </form>
 
-                    <p className="text-center text-sm text-stone-500 mt-5">
+                    <p className="text-center text-sm text-secondary mt-5">
                         Already have an account?{" "}
                         <Link to="/login" className="text-accent font-medium hover:underline">
                             Log in

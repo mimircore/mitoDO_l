@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
 import type { Task } from "../types";
+import { todayMidnight } from "../utils/dates";
 
 const statusLabel: Record<Task["status"], string> = {
     Pending: "In Progress",
@@ -36,6 +38,7 @@ export default function Tasks() {
     const [editing, setEditing] = useState<Task | null>(null);
     const [form, setForm] = useState<FormState>(emptyForm);
     const [filter, setFilter] = useState<Task["status"] | "All">("All");
+    const [search, setSearch] = useState("");
 
     const loadTasks = async () => {
         const r = await getTasks();
@@ -47,7 +50,8 @@ export default function Tasks() {
 
     const openCreate = () => {
         setEditing(null);
-        setForm(emptyForm);
+        const m = todayMidnight();
+        setForm({ ...emptyForm, startDate: m, deadline: m });
         setShowModal(true);
     };
 
@@ -69,13 +73,19 @@ export default function Tasks() {
             startDate: form.startDate || undefined,
             deadline: form.deadline || undefined,
         };
-        if (editing) {
-            await updateTask(editing.id, payload);
-        } else {
-            await createTask(payload);
+        try {
+            if (editing) {
+                await updateTask(editing.id, payload);
+                toast.success("Task updated");
+            } else {
+                await createTask(payload);
+                toast.success("Task created");
+            }
+            setShowModal(false);
+            loadTasks();
+        } catch {
+            toast.error("Failed to save task");
         }
-        setShowModal(false);
-        loadTasks();
     };
 
     const handleComplete = async (task: Task) => {
@@ -85,20 +95,48 @@ export default function Tasks() {
     };
 
     const handleDelete = async (id: number) => {
-        if (!confirm("Delete task?")) return;
-        await deleteTask(id);
-        loadTasks();
+        toast(
+            (t) => (
+                <span className="flex items-center gap-3">
+                    Delete this task?
+                    <button
+                        onClick={async () => {
+                            toast.dismiss(t.id);
+                            try { await deleteTask(id); loadTasks(); toast.success("Task deleted"); }
+                            catch { toast.error("Failed to delete"); }
+                        }}
+                        className="bg-red-600 text-white text-xs px-3 py-1 rounded-lg font-semibold hover:bg-red-700"
+                    >Delete</button>
+                    <button onClick={() => toast.dismiss(t.id)} className="text-xs text-muted hover:text-primary">Cancel</button>
+                </span>
+            ),
+            { duration: 6000, icon: "⚠️" }
+        );
     };
 
-    const filtered = filter === "All" ? tasks : tasks.filter((t) => t.status === filter);
+    const filtered = tasks.filter((t) => {
+        const matchesStatus = filter === "All" || t.status === filter;
+        const matchesSearch = t.title.toLowerCase().includes(search.toLowerCase()) || 
+                              (t.description?.toLowerCase().includes(search.toLowerCase()) ?? false);
+        return matchesStatus && matchesSearch;
+    });
 
     return (
         <div className="max-w-3xl mx-auto space-y-5">
-            <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-stone-800">Tasks</h2>
-                <button id="create-task-btn" onClick={openCreate} className="btn-primary">
-                    + Add
-                </button>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 className="text-2xl font-bold text-primary">Tasks</h2>
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <input 
+                        type="text" 
+                        placeholder="Search tasks..." 
+                        className="input flex-1 sm:w-64"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <button id="create-task-btn" onClick={openCreate} className="btn-primary whitespace-nowrap">
+                        + Add
+                    </button>
+                </div>
             </div>
 
             {/* Filter pills */}
@@ -109,7 +147,7 @@ export default function Tasks() {
                         onClick={() => setFilter(s)}
                         className={`text-sm px-4 py-1.5 rounded-full border transition-all duration-200 ${filter === s
                             ? "bg-accent text-white border-accent"
-                            : "border-card text-stone-600 hover:border-accent"
+                            : "border-border text-secondary hover:border-accent"
                             }`}
                     >
                         {s === "All" ? "All" : statusLabel[s]}
@@ -120,7 +158,7 @@ export default function Tasks() {
             {loading ? (
                 <div className="text-center text-accent py-16">Loading...</div>
             ) : filtered.length === 0 ? (
-                <div className="card text-center text-stone-400 py-12">
+                <div className="card text-center text-muted py-12">
                     No tasks. Click '+ Add' to create your first.
                 </div>
             ) : (
@@ -138,21 +176,21 @@ export default function Tasks() {
                                         onClick={(e) => { e.stopPropagation(); handleComplete(task); }}
                                         className={`mt-0.5 w-5 h-5 rounded-full border-2 flex-shrink-0 transition-all duration-200 ${task.status === "Completed"
                                             ? "bg-completed border-completed"
-                                            : "border-stone-300 hover:border-accent"
+                                            : "border-border hover:border-accent"
                                             }`}
                                     />
                                     <div className="min-w-0">
                                         <p
-                                            className={`font-medium text-stone-800 truncate ${task.status === "Completed" ? "line-through text-stone-400" : ""
+                                            className={`font-medium text-primary truncate ${task.status === "Completed" ? "line-through text-muted" : ""
                                                 }`}
                                         >
                                             {task.title}
                                         </p>
                                         {task.description && (
-                                            <p className="text-sm text-stone-500 truncate mt-0.5">{task.description}</p>
+                                            <p className="text-sm text-secondary truncate mt-0.5">{task.description}</p>
                                         )}
                                         {task.deadline && (
-                                            <div className="text-xs text-stone-400 mt-1 flex flex-wrap gap-2">
+                                            <div className="text-xs text-muted mt-1 flex flex-wrap gap-2">
                                                 <span>Deadline: {new Date(task.deadline).toLocaleString("en-US", { dateStyle: "short", timeStyle: "short" })}</span>
                                                 {task.status === "Completed" && task.completedAt && (
                                                     <span className="text-completed">
@@ -172,7 +210,7 @@ export default function Tasks() {
                                     <button
                                         id={`delete-${task.id}`}
                                         onClick={(e) => { e.stopPropagation(); handleDelete(task.id); }}
-                                        className="text-stone-300 hover:text-overdue transition-colors p-1"
+                                        className="text-muted hover:text-overdue transition-colors p-1"
                                     >
                                         ✕
                                     </button>
@@ -189,14 +227,14 @@ export default function Tasks() {
                     className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
                     onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
                 >
-                    <div className="bg-bg rounded-2xl p-6 w-full max-w-lg shadow-2xl">
-                        <h3 className="text-lg font-semibold text-stone-800 mb-4">
+                    <div className="bg-bg rounded-2xl p-6 w-full max-w-xl shadow-2xl">
+                        <h3 className="text-lg font-semibold text-primary mb-4">
                             {editing ? "Edit task" : "New task"}
                         </h3>
 
                         <div className="space-y-3">
                             <div>
-                                <label className="block text-sm font-medium text-stone-600 mb-1">Title *</label>
+                                <label className="block text-sm font-medium text-secondary mb-1">Title *</label>
                                 <input
                                     id="task-title"
                                     className="input"
@@ -206,7 +244,7 @@ export default function Tasks() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-stone-600 mb-1">Description</label>
+                                <label className="block text-sm font-medium text-secondary mb-1">Description</label>
                                 <textarea
                                     id="task-desc"
                                     className="input resize-none"
@@ -218,7 +256,7 @@ export default function Tasks() {
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-sm font-medium text-stone-600 mb-1">Start date</label>
+                                    <label className="block text-sm font-medium text-secondary mb-1">Start date</label>
                                     <input
                                         id="task-start"
                                         type="datetime-local"
@@ -228,7 +266,7 @@ export default function Tasks() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-stone-600 mb-1">Deadline</label>
+                                    <label className="block text-sm font-medium text-secondary mb-1">Deadline</label>
                                     <input
                                         id="task-deadline"
                                         type="datetime-local"

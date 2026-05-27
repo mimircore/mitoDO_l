@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MitoDO.Dtos;
 using MitoDO.Models;
 using MitoDO.Services;
 using System.Security.Claims;
@@ -21,8 +22,10 @@ public class SubjectsController : ControllerBase
     private int GetUserId() => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     [HttpGet]
-    public async Task<ActionResult<List<Subject>>> GetSubjects()
+    public async Task<ActionResult<List<Subject>>> GetSubjects([FromQuery] int? semesterId)
     {
+        if (semesterId.HasValue)
+            return Ok(await _service.GetBySemesterAsync(GetUserId(), semesterId.Value));
         return Ok(await _service.GetAllAsync(GetUserId()));
     }
 

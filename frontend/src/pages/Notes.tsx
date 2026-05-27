@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { getNotes, createNote, updateNote, deleteNote } from "../api/notes";
 import type { Note } from "../types";
 
@@ -8,6 +9,12 @@ export default function Notes() {
     const [showModal, setShowModal] = useState(false);
     const [editing, setEditing] = useState<Note | null>(null);
     const [form, setForm] = useState({ title: "", content: "" });
+    const [search, setSearch] = useState("");
+
+    const filtered = notes.filter((n) => 
+        n.title.toLowerCase().includes(search.toLowerCase()) || 
+        n.content.toLowerCase().includes(search.toLowerCase())
+    );
 
     const loadNotes = async () => {
         const r = await getNotes();
@@ -30,56 +37,85 @@ export default function Notes() {
     };
 
     const handleSave = async () => {
-        if (editing) {
-            await updateNote(editing.id, form);
-        } else {
-            await createNote(form);
+        try {
+            if (editing) {
+                await updateNote(editing.id, form);
+                toast.success("Note updated");
+            } else {
+                await createNote(form);
+                toast.success("Note created");
+            }
+            setShowModal(false);
+            loadNotes();
+        } catch {
+            toast.error("Failed to save note");
         }
-        setShowModal(false);
-        loadNotes();
     };
 
     const handleDelete = async (id: number) => {
-        if (!confirm("Delete note?")) return;
-        await deleteNote(id);
-        loadNotes();
+        toast(
+            (t) => (
+                <span className="flex items-center gap-3">
+                    Delete this note?
+                    <button
+                        onClick={async () => {
+                            toast.dismiss(t.id);
+                            try { await deleteNote(id); loadNotes(); toast.success("Note deleted"); }
+                            catch { toast.error("Failed to delete"); }
+                        }}
+                        className="bg-red-600 text-white text-xs px-3 py-1 rounded-lg font-semibold hover:bg-red-700"
+                    >Delete</button>
+                    <button onClick={() => toast.dismiss(t.id)} className="text-xs text-secondary hover:text-primary">Cancel</button>
+                </span>
+            ),
+            { duration: 6000, icon: "⚠️" }
+        );
     };
 
     return (
         <div className="max-w-4xl mx-auto space-y-5">
-            <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-stone-800">Notes</h2>
-                <button id="create-note-btn" onClick={openCreate} className="btn-primary">
-                    + New note
-                </button>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 className="text-2xl font-bold text-primary">Notes</h2>
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <input 
+                        type="text" 
+                        placeholder="Search notes..." 
+                        className="input flex-1 sm:w-64"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <button id="create-note-btn" onClick={openCreate} className="btn-primary whitespace-nowrap">
+                        + New note
+                    </button>
+                </div>
             </div>
 
             {loading ? (
                 <div className="text-center text-accent py-16">Loading...</div>
             ) : notes.length === 0 ? (
-                <div className="card text-center text-stone-400 py-12">
+                <div className="card text-center text-muted py-12">
                     No notes. Create your first one!
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {notes.map((note) => (
+                    {filtered.map((note) => (
                         <div
                             key={note.id}
                             className="card cursor-pointer hover:scale-[1.02] transition-transform duration-200 flex flex-col gap-2"
                             onClick={() => openEdit(note)}
                         >
                             <div className="flex items-start justify-between gap-2">
-                                <h3 className="font-semibold text-stone-800 truncate flex-1">{note.title}</h3>
+                                <h3 className="font-semibold text-primary truncate flex-1">{note.title}</h3>
                                 <button
                                     id={`delete-note-${note.id}`}
                                     onClick={(e) => { e.stopPropagation(); handleDelete(note.id); }}
-                                    className="text-stone-300 hover:text-overdue transition-colors p-1 flex-shrink-0"
+                                    className="text-muted hover:text-overdue transition-colors p-1 flex-shrink-0"
                                 >
                                     ✕
                                 </button>
                             </div>
-                            <p className="text-sm text-stone-500 line-clamp-4 flex-1">{note.content}</p>
-                            <p className="text-xs text-stone-400 mt-auto">
+                            <p className="text-sm text-secondary line-clamp-4 flex-1">{note.content}</p>
+                            <p className="text-xs text-muted mt-auto">
                                 {new Date(note.createdAt).toLocaleDateString("ru-RU")}
                             </p>
                         </div>
@@ -94,12 +130,12 @@ export default function Notes() {
                     onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
                 >
                     <div className="bg-bg rounded-2xl p-6 w-full max-w-lg shadow-2xl">
-                        <h3 className="text-lg font-semibold text-stone-800 mb-4">
+                        <h3 className="text-lg font-semibold text-primary mb-4">
                             {editing ? "Edit note" : "New note"}
                         </h3>
                         <div className="space-y-3">
                             <div>
-                                <label className="block text-sm font-medium text-stone-600 mb-1">Title *</label>
+                                <label className="block text-sm font-medium text-secondary mb-1">Title *</label>
                                 <input
                                     id="note-title"
                                     className="input"
@@ -109,7 +145,7 @@ export default function Notes() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-stone-600 mb-1">Content *</label>
+                                <label className="block text-sm font-medium text-secondary mb-1">Content *</label>
                                 <textarea
                                     id="note-content"
                                     className="input resize-none"

@@ -40,11 +40,11 @@ export default function Planning() {
 
     return (
         <div className="max-w-3xl mx-auto space-y-5">
-            <h2 className="text-2xl font-bold text-stone-800">Planning</h2>
+            <h2 className="text-2xl font-bold text-primary">Planning</h2>
 
             <div className="card flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 <div>
-                    <label className="block text-sm font-medium text-stone-600 mb-1">Date</label>
+                    <label className="block text-sm font-medium text-secondary mb-1">Date</label>
                     <input
                         id="plan-date"
                         type="date"
@@ -66,7 +66,7 @@ export default function Planning() {
                             onClick={() => setFilter(s)}
                             className={`text-xs px-3 py-1.5 rounded-full border transition-all duration-200 ${filter === s
                                 ? "bg-accent text-white border-accent"
-                                : "border-card text-stone-500 hover:border-accent"
+                                : "border-card text-secondary hover:border-accent"
                                 }`}
                         >
                             {s === "All" ? "All" : statusLabel[s]}
@@ -76,7 +76,7 @@ export default function Planning() {
             </div>
 
             <div>
-                <h3 className="text-sm font-medium text-stone-500 mb-3">
+                <h3 className="text-sm font-medium text-secondary mb-3">
                     {selectedDate === today
                         ? "Tasks for today"
                         : `Tasks for ${new Date(selectedDate).toLocaleDateString("en-US")}`}
@@ -87,7 +87,7 @@ export default function Planning() {
                 {loading ? (
                     <div className="text-center text-accent py-16">Loading...</div>
                 ) : filtered.length === 0 ? (
-                    <div className="card text-center text-stone-400 py-12">
+                    <div className="card text-center text-muted py-12">
                         No tasks for this day.
                     </div>
                 ) : (
@@ -100,15 +100,15 @@ export default function Planning() {
                                 <div className="flex items-start justify-between gap-3">
                                     <div>
                                         <p
-                                            className={`font-medium text-stone-800 ${task.status === "Completed" ? "line-through text-stone-400" : ""
+                                            className={`font-medium text-primary ${task.status === "Completed" ? "line-through text-muted" : ""
                                                 }`}
                                         >
                                             {task.title}
                                         </p>
                                         {task.description && (
-                                            <p className="text-sm text-stone-500 mt-0.5">{task.description}</p>
+                                            <p className="text-sm text-secondary mt-0.5">{task.description}</p>
                                         )}
-                                        <div className="flex gap-4 mt-1 text-xs text-stone-400">
+                                        <div className="flex gap-4 mt-1 text-xs text-muted">
                                             {task.startDate && (
                                                 <span>From: {new Date(task.startDate).toLocaleDateString("en-US")}</span>
                                             )}
