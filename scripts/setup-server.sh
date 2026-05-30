@@ -89,7 +89,7 @@ enabled  = true
 port     = $SSH_PORT
 filter   = sshd
 maxretry = 3
-bantime  = 86400
+bantime  = 3600
 EOF
 
 systemctl enable fail2ban --now

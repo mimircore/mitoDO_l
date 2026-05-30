@@ -106,6 +106,36 @@ function playTickSound(secondsLeft: number) {
     setTimeout(() => ctx.close(), 500);
 }
 
+function playFailSound() {
+    // Sad descending melody "tu ru tu tuuu"
+    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const notes = [
+        { f: 392, d: 0.15 },   // G4
+        { f: 330, d: 0.15 },   // E4
+        { f: 293.6, d: 0.15 }, // D4
+        { f: 261.6, d: 0.6 }   // C4 (long)
+    ];
+    
+    let t = ctx.currentTime;
+    notes.forEach((note) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'triangle';
+        osc.frequency.value = note.f;
+        
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + note.d);
+        
+        osc.start(t);
+        osc.stop(t + note.d);
+        t += note.d + 0.05;
+    });
+    
+    setTimeout(() => ctx.close(), 2000);
+}
 
 
 function loadState(): StoredState {
@@ -140,6 +170,7 @@ function defaultState(): StoredState {
 export function PomodoroTimer() {
     const [isOpen, setIsOpen] = useState(false);
     const [state, setState] = useState<StoredState>(loadState);
+    const [failMessage, setFailMessage] = useState<string | null>(null);
     const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     const { timeLeft, mode, isRunning, sessionsToday, lastSessionDate } = state;
@@ -156,6 +187,27 @@ export function PomodoroTimer() {
             lastTick: isRunning ? Date.now() : null,
         }));
     }, [state, isRunning, effectiveSessions]);
+
+    // Hardcore mode: Tab switching penalty
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (document.hidden && state.isRunning && state.mode === 'work') {
+                playFailSound();
+                setState(prev => ({
+                    ...prev,
+                    isRunning: false,
+                    timeLeft: WORK_DURATION,
+                }));
+                setFailMessage("Фокус потерян! Не отвлекайся на другие вкладки.");
+                setIsOpen(true); // Auto-open to show the message
+                
+                setTimeout(() => setFailMessage(null), 4000);
+            }
+        };
+
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+    }, [state.isRunning, state.mode]);
 
     // Timer tick
     useEffect(() => {
@@ -267,6 +319,12 @@ export function PomodoroTimer() {
                         Break
                     </button>
                 </div>
+
+                {failMessage && (
+                    <div className="absolute top-16 left-4 right-4 bg-overdue text-white text-xs font-bold text-center py-2 px-3 rounded-md shadow-lg animate-in fade-in slide-in-from-top-2 z-20">
+                        {failMessage}
+                    </div>
+                )}
 
                 <div className="relative w-40 h-40 mb-6 flex items-center justify-center">
                     <svg className="absolute inset-0 w-full h-full -rotate-90">

@@ -5,6 +5,8 @@ import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
 import type { Task } from "../types";
 import { todayMidnight } from "../utils/dates";
 import { ListSkeleton } from "../components/Skeleton";
+import { Sparkles } from "lucide-react";
+import { generateTaskDecomposition } from "../api/ai";
 
 const statusLabel: Record<Task["status"], string> = {
     Pending: "In Progress",
@@ -41,6 +43,30 @@ export default function Tasks() {
     const [form, setForm] = useState<FormState>(emptyForm);
     const [filter, setFilter] = useState<Task["status"] | "All">("All");
     const [search, setSearch] = useState("");
+    const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+
+    const generateSubtasks = async () => {
+        if (!form.title) {
+            toast.error("Please enter a title first so AI knows what to do!");
+            return;
+        }
+        setIsGeneratingAI(true);
+        
+        try {
+            const subtasks = await generateTaskDecomposition(form.title);
+            setForm(prev => ({
+                ...prev,
+                description: prev.description 
+                    ? prev.description + "\n\n" + subtasks 
+                    : subtasks
+            }));
+            toast.success("AI generated subtasks!");
+        } catch (error) {
+            toast.error("Failed to generate with AI. Check your API key.");
+        } finally {
+            setIsGeneratingAI(false);
+        }
+    };
 
     const loadTasks = async () => {
         const r = await getTasks();
@@ -246,11 +272,24 @@ export default function Tasks() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-secondary mb-1">Description</label>
+                                <div className="flex justify-between items-center mb-1">
+                                    <label className="block text-sm font-medium text-secondary">Description</label>
+                                    <button 
+                                        type="button" 
+                                        onClick={generateSubtasks}
+                                        disabled={isGeneratingAI || !form.title}
+                                        className="text-xs flex items-center gap-1.5 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 px-2.5 py-1 rounded-md border border-indigo-500/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                                        title="Let AI break this task into smaller steps"
+                                    >
+                                        <Sparkles size={14} className={isGeneratingAI ? "animate-spin" : ""} />
+                                        {isGeneratingAI ? "Thinking..." : "AI Split"}
+                                    </button>
+                                </div>
                                 <textarea
                                     id="task-desc"
-                                    className="input resize-none"
-                                    rows={3}
+                                    className={`input resize-none transition-opacity ${isGeneratingAI ? "opacity-50 cursor-wait" : ""}`}
+                                    rows={5}
+                                    disabled={isGeneratingAI}
                                     placeholder="Description (optional)"
                                     value={form.description}
                                     onChange={(e) => setForm({ ...form, description: e.target.value })}
