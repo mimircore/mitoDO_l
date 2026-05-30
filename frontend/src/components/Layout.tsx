@@ -2,6 +2,7 @@ import { Outlet, Link, useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import { useAuth } from "../hooks/useAuth";
+import { PomodoroTimer } from "./PomodoroTimer";
 
 export default function Layout() {
     const { logout } = useAuth();
@@ -37,6 +38,7 @@ export default function Layout() {
                 </main>
                 <Footer />
             </div>
+            <PomodoroTimer />
         </div>
     );
 }

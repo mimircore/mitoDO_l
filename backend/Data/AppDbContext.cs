@@ -30,6 +30,12 @@ public class AppDbContext : DbContext
                   .HasForeignKey(t => t.UserId)
                   .OnDelete(DeleteBehavior.Cascade);
 
+            entity.HasOne(t => t.Subject)
+                  .WithMany()
+                  .HasForeignKey(t => t.SubjectId)
+                  .OnDelete(DeleteBehavior.SetNull)
+                  .IsRequired(false);
+
             entity.Property(t => t.Status)
                   .HasConversion<string>();
         });

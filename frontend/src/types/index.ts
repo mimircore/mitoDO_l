@@ -11,6 +11,7 @@ export interface Task {
     createdAt: string;
     updatedAt: string;
     completedAt?: string;
+    subjectId?: number | null;
 }
 
 export interface Note {
@@ -32,6 +33,7 @@ export interface AnalyticsSummary {
     completed: number;
     overdue: number;
     weeklyProgress: { date: string; count: number }[];
+    streak: number;
 }
 
 export interface AuthResponse {

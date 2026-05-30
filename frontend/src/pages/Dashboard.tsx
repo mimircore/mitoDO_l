@@ -30,7 +30,16 @@ export default function Dashboard() {
     return (
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-primary">Dashboard</h2>
+                <div>
+                    <h2 className="text-2xl font-bold text-primary">Dashboard</h2>
+                    {data.streak > 0 && (
+                        <p className="text-sm text-secondary mt-0.5 flex items-center gap-1.5">
+                            <span className="text-lg">🔥</span>
+                            <span className="font-semibold text-primary">{data.streak}</span>
+                            <span>day{data.streak !== 1 ? "s" : ""} streak</span>
+                        </p>
+                    )}
+                </div>
                 <Link to="/tasks" className="btn-primary text-sm py-2 px-4">
                     + New Task
                 </Link>
@@ -60,6 +69,9 @@ export default function Dashboard() {
                             <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
                             <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
                             <Tooltip
+                                contentStyle={{ backgroundColor: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: '0.75rem' }}
+                                labelStyle={{ color: 'var(--color-primary)', fontWeight: 'bold', marginBottom: '0.25rem' }}
+                                itemStyle={{ color: 'var(--color-primary)' }}
                                 formatter={(v: number | undefined) => [v ?? 0, "Completed"]}
                                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                 labelFormatter={(l: any) => `Date: ${l}`}

@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { getProfile, changePassword } from "../api/analytics";
 import type { UserProfile } from "../types";
+import { CardSkeleton } from "../components/Skeleton";
+import { getTasks } from "../api/tasks";
+import { getNotes } from "../api/notes";
+import { getSemesters } from "../api/semesters";
+import { getSubjects } from "../api/subjects";
+import toast from "react-hot-toast";
 
 export default function Profile() {
     const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -10,6 +16,7 @@ export default function Profile() {
     const [confirm, setConfirm] = useState("");
     const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
     const [saving, setSaving] = useState(false);
+    const [exporting, setExporting] = useState(false);
 
     useEffect(() => {
         getProfile()
@@ -41,7 +48,54 @@ export default function Profile() {
         }
     };
 
-    if (loading) return <div className="text-center text-accent py-16">Loading...</div>;
+    const handleExport = async () => {
+        setExporting(true);
+        try {
+            // Fetch all user data
+            const [tasks, notes, semesters] = await Promise.all([
+                getTasks(),
+                getNotes(),
+                getSemesters()
+            ]);
+
+            const semestersData = await Promise.all(semesters.data.map(async (sem) => {
+                const subs = await getSubjects(sem.id);
+                return { ...sem, subjects: subs.data };
+            }));
+
+            const exportData = {
+                profile,
+                exportedAt: new Date().toISOString(),
+                tasks: tasks.data,
+                notes: notes.data,
+                studies: semestersData
+            };
+
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `mitoDO_export_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            toast.success("Data exported successfully!");
+        } catch (error) {
+            console.error("Export failed", error);
+            toast.error("Failed to export data");
+        } finally {
+            setExporting(false);
+        }
+    };
+
+    if (loading) return (
+        <div className="max-w-md mx-auto space-y-6">
+            <CardSkeleton />
+            <CardSkeleton />
+        </div>
+    );
 
     return (
         <div className="max-w-md mx-auto space-y-6">
@@ -64,6 +118,19 @@ export default function Profile() {
                 </div>
             )}
 
+            {/* Export Data */}
+            <div className="card">
+                <h3 className="text-base font-semibold text-primary mb-2">Export Data</h3>
+                <p className="text-sm text-secondary mb-4">Download a copy of all your tasks, notes, and academic records in JSON format.</p>
+                <button 
+                    onClick={handleExport} 
+                    disabled={exporting}
+                    className="w-full py-2.5 px-4 rounded-xl border border-accent text-accent hover:bg-accent hover:text-white transition-colors font-medium flex items-center justify-center gap-2"
+                >
+                    {exporting ? "Preparing download..." : "⬇️ Download My Data"}
+                </button>
+            </div>
+
             {/* Change password */}
             <div className="card">
                 <h3 className="text-base font-semibold text-primary mb-4">Change password</h3>
@@ -71,8 +138,8 @@ export default function Profile() {
                 {msg && (
                     <div
                         className={`text-sm rounded-xl px-4 py-3 mb-4 border ${msg.ok
-                            ? "bg-green-100 border-green-300 text-green-700"
-                            : "bg-red-100 border-red-300 text-red-700"
+                            ? "bg-[var(--color-exam-bg-pass)] border-[var(--color-exam-hdr-pass)] text-[var(--color-exam-text-pass)]"
+                            : "bg-[var(--color-exam-bg-fail)] border-[var(--color-exam-hdr-fail)] text-[var(--color-exam-text-fail)]"
                             }`}
                     >
                         {msg.text}

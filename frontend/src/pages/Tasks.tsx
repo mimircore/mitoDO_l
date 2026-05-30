@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
 import type { Task } from "../types";
 import { todayMidnight } from "../utils/dates";
+import { ListSkeleton } from "../components/Skeleton";
 
 const statusLabel: Record<Task["status"], string> = {
     Pending: "In Progress",
@@ -156,7 +158,7 @@ export default function Tasks() {
             </div>
 
             {loading ? (
-                <div className="text-center text-accent py-16">Loading...</div>
+                <ListSkeleton count={4} />
             ) : filtered.length === 0 ? (
                 <div className="card text-center text-muted py-12">
                     No tasks. Click '+ Add' to create your first.
@@ -222,12 +224,12 @@ export default function Tasks() {
             )}
 
             {/* Modal */}
-            {showModal && (
+            {showModal && createPortal(
                 <div
-                    className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+                    className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4"
                     onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
                 >
-                    <div className="bg-bg rounded-2xl p-6 w-full max-w-xl shadow-2xl">
+                    <div className="card w-full max-w-xl shadow-2xl">
                         <h3 className="text-lg font-semibold text-primary mb-4">
                             {editing ? "Edit task" : "New task"}
                         </h3>
@@ -253,6 +255,53 @@ export default function Tasks() {
                                     value={form.description}
                                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                                 />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-secondary mb-2">Quick Date Presets</label>
+                                <div className="flex flex-wrap gap-2 mb-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const now = new Date();
+                                            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                                            const d = new Date(now);
+                                            d.setHours(23, 59, 0, 0);
+                                            setForm({ ...form, startDate: now.toISOString().slice(0, 16), deadline: d.toISOString().slice(0, 16) });
+                                        }}
+                                        className="text-xs px-3 py-1.5 rounded-md bg-subtle hover:bg-accent hover:text-white transition-colors border border-border"
+                                    >
+                                        Today (End of day)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const now = new Date();
+                                            now.setDate(now.getDate() + 1);
+                                            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                                            now.setHours(9, 0, 0, 0);
+                                            const d = new Date(now);
+                                            d.setHours(23, 59, 0, 0);
+                                            setForm({ ...form, startDate: now.toISOString().slice(0, 16), deadline: d.toISOString().slice(0, 16) });
+                                        }}
+                                        className="text-xs px-3 py-1.5 rounded-md bg-subtle hover:bg-accent hover:text-white transition-colors border border-border"
+                                    >
+                                        Tomorrow
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const now = new Date();
+                                            now.setDate(now.getDate() + 7);
+                                            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                                            const d = new Date(now);
+                                            d.setHours(23, 59, 0, 0);
+                                            setForm({ ...form, startDate: now.toISOString().slice(0, 16), deadline: d.toISOString().slice(0, 16) });
+                                        }}
+                                        className="text-xs px-3 py-1.5 rounded-md bg-subtle hover:bg-accent hover:text-white transition-colors border border-border"
+                                    >
+                                        Next Week
+                                    </button>
+                                </div>
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
@@ -287,7 +336,8 @@ export default function Tasks() {
                             </button>
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

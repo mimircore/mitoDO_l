@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { getNotes, createNote, updateNote, deleteNote } from "../api/notes";
 import type { Note } from "../types";
+import { CardSkeleton } from "../components/Skeleton";
+import { RichTextEditor } from "../components/RichTextEditor";
 
 export default function Notes() {
     const [notes, setNotes] = useState<Note[]>([]);
@@ -91,7 +93,11 @@ export default function Notes() {
             </div>
 
             {loading ? (
-                <div className="text-center text-accent py-16">Loading...</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <CardSkeleton />
+                    <CardSkeleton />
+                    <CardSkeleton />
+                </div>
             ) : notes.length === 0 ? (
                 <div className="card text-center text-muted py-12">
                     No notes. Create your first one!
@@ -114,7 +120,10 @@ export default function Notes() {
                                     ✕
                                 </button>
                             </div>
-                            <p className="text-sm text-secondary line-clamp-4 flex-1">{note.content}</p>
+                            <div 
+                                className="text-sm text-secondary line-clamp-4 flex-1 tiptap"
+                                dangerouslySetInnerHTML={{ __html: note.content }}
+                            />
                             <p className="text-xs text-muted mt-auto">
                                 {new Date(note.createdAt).toLocaleDateString("ru-RU")}
                             </p>
@@ -145,14 +154,11 @@ export default function Notes() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-secondary mb-1">Content *</label>
-                                <textarea
-                                    id="note-content"
-                                    className="input resize-none"
-                                    rows={8}
-                                    placeholder="Note text..."
+                                <label className="block text-sm font-medium text-secondary mb-1">Content</label>
+                                <RichTextEditor
                                     value={form.content}
-                                    onChange={(e) => setForm({ ...form, content: e.target.value })}
+                                    onChange={(val) => setForm({ ...form, content: val })}
+                                    placeholder="Write your note here..."
                                 />
                             </div>
                         </div>

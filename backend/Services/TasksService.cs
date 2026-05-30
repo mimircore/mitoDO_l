@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MitoDO.Data;
+using MitoDO.Dtos;
 using MitoDO.Models;
 using TaskStatus = MitoDO.Models.TaskStatus;
 
@@ -49,6 +50,7 @@ public class TasksService
             Description = dto.Description,
             StartDate = dto.StartDate,
             Deadline = dto.Deadline,
+            SubjectId = dto.SubjectId,
             Status = TaskStatus.Pending,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
@@ -73,8 +75,13 @@ public class TasksService
         task.StartDate = dto.StartDate ?? task.StartDate;
         task.Deadline = dto.Deadline ?? task.Deadline;
 
-        if (dto.Status.HasValue)
-            task.Status = dto.Status.Value;
+        if (dto.ClearSubject)
+            task.SubjectId = null;
+        else if (dto.SubjectId.HasValue)
+            task.SubjectId = dto.SubjectId.Value;
+
+        if (dto.Status != null && Enum.TryParse<TaskStatus>(dto.Status, out var parsed))
+            task.Status = parsed;
 
         if (task.Status != TaskStatus.Completed)
         {
@@ -103,6 +110,3 @@ public class TasksService
         return true;
     }
 }
-
-public record CreateTaskDto(string Title, string? Description, DateTime? StartDate, DateTime? Deadline);
-public record UpdateTaskDto(string? Title, string? Description, DateTime? StartDate, DateTime? Deadline, TaskStatus? Status);

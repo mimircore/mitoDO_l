@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MitoDO.Dtos;
 using MitoDO.Models;
 using MitoDO.Services;
 

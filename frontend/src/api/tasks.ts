@@ -8,6 +8,7 @@ export const createTask = (data: {
     description?: string;
     startDate?: string;
     deadline?: string;
+    subjectId?: number | null;
 }) => api.post<Task>("/tasks", data);
 
 export const updateTask = (
@@ -18,6 +19,8 @@ export const updateTask = (
         startDate?: string;
         deadline?: string;
         status?: Task["status"];
+        subjectId?: number | null;
+        clearSubject?: boolean;
     }
 ) => api.put<Task>(`/tasks/${id}`, data);
 

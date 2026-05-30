@@ -1,15 +1,139 @@
 import { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
-import type { Subject, Semester } from "../types";
+import type { Subject, Semester, Task } from "../types";
 import { getSubjects, createSubject, updateSubject, deleteSubject } from "../api/subjects";
 import { getSemesters, createSemester, updateSemester, deleteSemester } from "../api/semesters";
+import { getTasks, createTask, updateTask } from "../api/tasks";
 import { calcCurrent, calcFinal, semesterFinalAvg, isAdmitted } from "../utils/grades";
+import { CardSkeleton } from "../components/Skeleton";
+
+/* ─────────────────── SubjectTasks ─────────────────── */
+function SubjectTasks({ subject, allTasks, onTasksChange }: {
+    subject: Subject;
+    allTasks: Task[];
+    onTasksChange: () => void;
+}) {
+    const [isOpen, setIsOpen] = useState(false);
+    const [newTitle, setNewTitle] = useState("");
+    const [adding, setAdding] = useState(false);
+
+    const linked = allTasks.filter(t => t.subjectId === subject.id);
+    const unlinked = allTasks.filter(t => !t.subjectId);
+
+    const handleLink = async (taskId: number) => {
+        try {
+            await updateTask(taskId, { subjectId: subject.id });
+            onTasksChange();
+        } catch { toast.error("Failed to link task"); }
+    };
+
+    const handleUnlink = async (taskId: number) => {
+        try {
+            await updateTask(taskId, { clearSubject: true });
+            onTasksChange();
+        } catch { toast.error("Failed to unlink task"); }
+    };
+
+    const handleCreate = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!newTitle.trim()) return;
+        try {
+            await createTask({ title: newTitle.trim(), subjectId: subject.id });
+            setNewTitle(""); setAdding(false);
+            onTasksChange();
+            toast.success("Task created and linked");
+        } catch { toast.error("Failed to create task"); }
+    };
+
+    return (
+        <div className="mt-4 border-t border-border pt-3">
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary transition-colors w-full"
+            >
+                <span className={`transition-transform ${isOpen ? 'rotate-90' : ''}`}>›</span>
+                Tasks
+                {linked.length > 0 && (
+                    <span className="ml-1 px-1.5 py-0.5 bg-accent/15 text-accent text-xs rounded-full font-semibold">{linked.length}</span>
+                )}
+            </button>
+
+            {isOpen && (
+                <div className="mt-3 space-y-2">
+                    {linked.length === 0 && (
+                        <p className="text-xs text-muted italic">No tasks linked to this subject yet.</p>
+                    )}
+                    {linked.map(task => (
+                        <div key={task.id} className="flex items-center justify-between gap-2 py-1.5 px-3 bg-subtle rounded-lg">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <span className={`w-2 h-2 rounded-full shrink-0 ${
+                                    task.status === 'Completed' ? 'bg-completed' :
+                                    task.status === 'Overdue' ? 'bg-overdue' : 'bg-pending'
+                                }`} />
+                                <span className={`text-sm truncate ${
+                                    task.status === 'Completed' ? 'line-through text-muted' : 'text-primary'
+                                }`}>{task.title}</span>
+                            </div>
+                            <button
+                                onClick={() => handleUnlink(task.id)}
+                                className="text-xs text-muted hover:text-red-500 transition-colors shrink-0"
+                                title="Unlink task"
+                            >✕</button>
+                        </div>
+                    ))}
+
+                    {/* Add from existing */}
+                    {unlinked.length > 0 && (
+                        <details className="mt-2">
+                            <summary className="text-xs text-muted hover:text-primary cursor-pointer select-none">Link existing task…</summary>
+                            <div className="mt-1 space-y-1 max-h-32 overflow-y-auto">
+                                {unlinked.map(task => (
+                                    <button
+                                        key={task.id}
+                                        onClick={() => handleLink(task.id)}
+                                        className="w-full text-left text-xs py-1 px-3 rounded-lg hover:bg-accent/10 text-secondary hover:text-primary transition-colors truncate"
+                                    >
+                                        + {task.title}
+                                    </button>
+                                ))}
+                            </div>
+                        </details>
+                    )}
+
+                    {/* Quick create */}
+                    {adding ? (
+                        <form onSubmit={handleCreate} className="flex gap-2 mt-1">
+                            <input
+                                autoFocus
+                                type="text"
+                                className="input text-sm py-1.5 flex-1"
+                                placeholder="Task title…"
+                                value={newTitle}
+                                onChange={e => setNewTitle(e.target.value)}
+                            />
+                            <button type="submit" className="btn-primary text-xs py-1.5 px-3">Add</button>
+                            <button type="button" onClick={() => setAdding(false)} className="btn-ghost text-xs py-1.5 px-2 text-secondary">✕</button>
+                        </form>
+                    ) : (
+                        <button
+                            onClick={() => setAdding(true)}
+                            className="text-xs text-accent hover:underline mt-1"
+                        >+ New task for this subject</button>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+}
+
 
 /* ─────────────────── SubjectCard ─────────────────── */
-function SubjectCard({ subject, onDelete, onUpdate }: {
+function SubjectCard({ subject, onDelete, onUpdate, allTasks, onTasksChange }: {
     subject: Subject;
     onDelete: (id: number) => void;
     onUpdate: (s: Subject, field: string, value: number | null, idx?: number) => void;
+    allTasks: Task[];
+    onTasksChange: () => void;
 }) {
     const labs = JSON.parse(subject.labGradesJson) as (number | null)[];
     const cur = calcCurrent(subject);
@@ -102,13 +226,14 @@ function SubjectCard({ subject, onDelete, onUpdate }: {
             <div className="mt-3 flex items-center justify-between gap-3">
                 <div className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-sm font-semibold ${fin !== null ? "bg-accent/15 text-primary border border-accent/40" : "bg-subtle text-secondary border border-border"}`}>
                     <span className="uppercase text-xs tracking-widest text-secondary font-semibold">Final</span>
-                    <span className="text-lg font-black text-primary">{fin !== null ? fin.toFixed(2) : "—"}</span>
+                    <span className="text-lg font-black text-primary">{fin !== null ? fin.toFixed(2) : "\u2014"}</span>
                 </div>
                 <div className="text-xs shrink-0">
-                    {!admitted && cur > 0 && <span className="text-red-500 font-semibold">Not admitted (≤ 5)</span>}
-                    {admitted && <span className="text-green-600 font-semibold">✓ Admitted</span>}
+                    {!admitted && cur > 0 && <span className="text-red-500 font-semibold">Not admitted (\u2264 5)</span>}
+                    {admitted && <span className="text-green-600 font-semibold">\u2713 Admitted</span>}
                 </div>
             </div>
+            <SubjectTasks subject={subject} allTasks={allTasks} onTasksChange={onTasksChange} />
         </div>
     );
 }
@@ -116,13 +241,24 @@ function SubjectCard({ subject, onDelete, onUpdate }: {
 /* ─────────────────── SemesterDetail ─────────────────── */
 function SemesterDetail({ semester, onBack }: { semester: Semester; onBack: () => void }) {
     const [subjects, setSubjects] = useState<Subject[]>([]);
+    const [allTasks, setAllTasks] = useState<Task[]>([]);
     const [loading, setLoading] = useState(true);
     const [isAddOpen, setIsAddOpen] = useState(false);
     const [newName, setNewName] = useState("");
     const [newLabs, setNewLabs] = useState(5);
 
+    const loadTasks = useCallback(() => {
+        getTasks().then(r => setAllTasks(r.data));
+    }, []);
+
     useEffect(() => {
-        getSubjects(semester.id).then(r => setSubjects(r.data)).finally(() => setLoading(false));
+        Promise.all([
+            getSubjects(semester.id),
+            getTasks(),
+        ]).then(([subRes, taskRes]) => {
+            setSubjects(subRes.data);
+            setAllTasks(taskRes.data);
+        }).finally(() => setLoading(false));
     }, [semester.id]);
 
     const handleCreate = async (e: React.FormEvent) => {
@@ -205,13 +341,16 @@ function SemesterDetail({ semester, onBack }: { semester: Semester; onBack: () =
 
 
             {loading ? (
-                <div className="text-muted">Loading...</div>
+                <div className="mt-6 space-y-4">
+                    <CardSkeleton />
+                    <CardSkeleton />
+                </div>
             ) : subjects.length === 0 ? (
                 <div className="card text-center py-12 text-secondary">No subjects yet. Add your first subject!</div>
             ) : (
                 <div className="grid gap-6">
                     {subjects.map(s => (
-                        <SubjectCard key={s.id} subject={s} onDelete={handleDelete} onUpdate={handleUpdate} />
+                        <SubjectCard key={s.id} subject={s} onDelete={handleDelete} onUpdate={handleUpdate} allTasks={allTasks} onTasksChange={loadTasks} />
                     ))}
                 </div>
             )}
@@ -415,7 +554,10 @@ export default function Studies() {
             </div>
 
             {loading ? (
-                <div className="text-muted">Loading...</div>
+                <div className="mt-8 grid grid-cols-1 gap-4">
+                    <CardSkeleton />
+                    <CardSkeleton />
+                </div>
             ) : semesters.length === 0 ? (
                 <div className="card text-center py-16">
                     <div className="text-5xl mb-4">📚</div>

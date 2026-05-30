@@ -134,3 +134,12 @@
 /home/w.bitchhh/PROJECTS/mitoDO_l/backend/obj/Debug/net8.0/ref/MitoDO.API.dll
 /home/w.bitchhh/PROJECTS/mitoDO_l/backend/obj/Debug/net8.0/MitoDO.API.sourcelink.json
 /home/w.bitchhh/PROJECTS/mitoDO_l/backend/obj/Debug/net8.0/MitoDO.API.csproj.CopyComplete
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.AspNetCore.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Extensions.Hosting.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Extensions.Logging.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Formatting.Compact.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Settings.Configuration.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Sinks.Console.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Sinks.Debug.dll
+/home/w.bitchhh/PROJECTS/mitoDO_l/backend/bin/Debug/net8.0/Serilog.Sinks.File.dll

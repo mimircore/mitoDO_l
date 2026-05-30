@@ -18,7 +18,8 @@ public record CreateTaskDto(
     [Required][StringLength(300, MinimumLength = 1)] string Title,
     string? Description,
     DateTime? StartDate,
-    DateTime? Deadline
+    DateTime? Deadline,
+    int? SubjectId
 );
 
 public record UpdateTaskDto(
@@ -26,7 +27,9 @@ public record UpdateTaskDto(
     string? Description,
     DateTime? StartDate,
     DateTime? Deadline,
-    string? Status
+    string? Status,
+    int? SubjectId,
+    bool ClearSubject = false
 );
 
 // ── Notes ──────────────────────────────────────────────
