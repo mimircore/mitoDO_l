@@ -29,6 +29,7 @@ public class NotesService
             UserId = userId,
             Title = dto.Title,
             Content = dto.Content,
+            Category = dto.Category ?? "General",
             CreatedAt = DateTime.UtcNow
         };
         _db.Notes.Add(note);
@@ -42,6 +43,7 @@ public class NotesService
         if (note == null) return null;
         note.Title = dto.Title;
         note.Content = dto.Content;
+        if (dto.Category != null) note.Category = dto.Category;
         await _db.SaveChangesAsync();
         return note;
     }
@@ -56,4 +58,4 @@ public class NotesService
     }
 }
 
-public record NoteDto(string Title, string Content);
+public record NoteDto(string Title, string Content, string? Category);

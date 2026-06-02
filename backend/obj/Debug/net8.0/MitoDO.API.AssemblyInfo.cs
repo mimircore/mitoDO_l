@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MitoDO.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2f9b798e3bf32d21df25350ded3373a71aecc6b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38e87edbe2c9deb7919b1770088add912b591034")]
 [assembly: System.Reflection.AssemblyProductAttribute("MitoDO.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MitoDO.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

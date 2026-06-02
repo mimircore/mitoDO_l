@@ -15,6 +15,9 @@ public class Note
     [StringLength(10000)]
     public string Content { get; set; } = string.Empty;
 
+    [StringLength(50)]
+    public string Category { get; set; } = "General";
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public User User { get; set; } = null!;

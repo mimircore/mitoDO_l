@@ -19,6 +19,7 @@ export interface Note {
     userId: number;
     title: string;
     content: string;
+    category: string;
     createdAt: string;
 }
 

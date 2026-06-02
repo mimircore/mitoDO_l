@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Tasks from "./pages/Tasks";
 import Planning from "./pages/Planning";
 import Notes from "./pages/Notes";
+import Wishlist from "./pages/Wishlist";
 import Studies from "./pages/Studies";
 import Analytics from "./pages/Analytics";
 import Profile from "./pages/Profile";
@@ -44,6 +45,7 @@ function AppRoutes() {
           <Route path="/tasks" element={<PageTransition><Tasks /></PageTransition>} />
           <Route path="/planning" element={<PageTransition><Planning /></PageTransition>} />
           <Route path="/notes" element={<PageTransition><Notes /></PageTransition>} />
+          <Route path="/wishlist" element={<PageTransition><Wishlist /></PageTransition>} />
           <Route path="/studies" element={<PageTransition><Studies /></PageTransition>} />
           <Route path="/analytics" element={<PageTransition><Analytics /></PageTransition>} />
           <Route path="/profile" element={<PageTransition><Profile /></PageTransition>} />

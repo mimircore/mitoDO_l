@@ -90,9 +90,10 @@ export default function Dashboard() {
             </div>
 
             {/* Quick links */}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 <QuickLink to="/tasks" icon="✓" label="Tasks" desc="Manage your tasks" />
                 <QuickLink to="/notes" icon="📝" label="Notes" desc="Private notes" />
+                <QuickLink to="/wishlist" icon="✨" label="Wishlist" desc="Moodboard & dreams" />
                 <QuickLink to="/studies" icon="🎓" label="Studies" desc="Grades and scores" />
                 <QuickLink to="/analytics" icon="📊" label="Analytics" desc="Progress charts" />
             </div>

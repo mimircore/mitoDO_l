@@ -5,8 +5,10 @@ import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
 import type { Task } from "../types";
 import { todayMidnight } from "../utils/dates";
 import { ListSkeleton } from "../components/Skeleton";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Download } from "lucide-react";
 import { generateTaskDecomposition } from "../api/ai";
+import { downloadCalendarExport } from "../utils/calendar";
+import { SubtaskList, getTaskColorStyle } from "../components/SubtaskList";
 
 const statusLabel: Record<Task["status"], string> = {
     Pending: "In Progress",
@@ -44,6 +46,11 @@ export default function Tasks() {
     const [filter, setFilter] = useState<Task["status"] | "All">("All");
     const [search, setSearch] = useState("");
     const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+    const [expandedTasks, setExpandedTasks] = useState<Record<number, boolean>>({});
+
+    const toggleExpand = (id: number) => {
+        setExpandedTasks(prev => ({ ...prev, [id]: !prev[id] }));
+    };
 
     const generateSubtasks = async () => {
         if (!form.title) {
@@ -161,6 +168,19 @@ export default function Tasks() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
+                    <button 
+                        onClick={() => {
+                            if (!downloadCalendarExport(tasks)) {
+                                toast.error("No tasks with deadlines to export!");
+                            } else {
+                                toast.success("Calendar exported successfully!");
+                            }
+                        }} 
+                        className="p-2 text-muted hover:text-primary hover:bg-subtle rounded-lg transition-colors border border-transparent hover:border-border"
+                        title="Export to Calendar (.ics)"
+                    >
+                        <Download size={20} />
+                    </button>
                     <button id="create-task-btn" onClick={openCreate} className="btn-primary whitespace-nowrap">
                         + Add
                     </button>
@@ -195,7 +215,8 @@ export default function Tasks() {
                         <div
                             key={task.id}
                             className={`card border-l-4 ${borderClass[task.status]} cursor-pointer hover:scale-[1.01] transition-transform duration-200`}
-                            onClick={() => openEdit(task)}
+                            onClick={() => toggleExpand(task.id)}
+                            style={getTaskColorStyle(task)}
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -209,14 +230,14 @@ export default function Tasks() {
                                     />
                                     <div className="min-w-0">
                                         <p
-                                            className={`font-medium text-primary truncate ${task.status === "Completed" ? "line-through text-muted" : ""
+                                            onClick={(e) => { e.stopPropagation(); openEdit(task); }}
+                                            className={`font-medium text-primary w-fit hover:underline hover:text-accent transition-colors truncate ${task.status === "Completed" ? "line-through text-muted" : ""
                                                 }`}
+                                            title="Click to edit task"
                                         >
                                             {task.title}
                                         </p>
-                                        {task.description && (
-                                            <p className="text-sm text-secondary truncate mt-0.5">{task.description}</p>
-                                        )}
+                                        <SubtaskList task={task} isExpanded={!!expandedTasks[task.id]} onUpdate={loadTasks} />
                                         {task.deadline && (
                                             <div className="text-xs text-muted mt-1 flex flex-wrap gap-2">
                                                 <span>Deadline: {new Date(task.deadline).toLocaleString("en-US", { dateStyle: "short", timeStyle: "short" })}</span>

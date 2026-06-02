@@ -7,6 +7,7 @@ const links = [
     { to: "/tasks", label: "Tasks", icon: "✓" },
     { to: "/planning", label: "Planning", icon: "📅" },
     { to: "/notes", label: "Notes", icon: "📝" },
+    { to: "/wishlist", label: "Wishlist", icon: "✨" },
     { to: "/studies", label: "Studies", icon: "🎓" },
     { to: "/analytics", label: "Analytics", icon: "📊" },
     { to: "/profile", label: "Profile", icon: "👤" },

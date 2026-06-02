@@ -89,7 +89,7 @@ export function RichTextEditor({ value, onChange, placeholder }: RichTextEditorP
         },
         editorProps: {
             attributes: {
-                class: 'prose prose-sm dark:prose-invert prose-stone max-w-none focus:outline-none min-h-[150px] p-4 text-[var(--color-primary)]',
+                class: 'prose prose-sm dark:prose-invert prose-stone max-w-none focus:outline-none min-h-[150px] max-h-[50vh] overflow-y-auto custom-scrollbar p-4 text-[var(--color-primary)]',
             },
         },
     });

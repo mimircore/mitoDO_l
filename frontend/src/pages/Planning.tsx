@@ -2,10 +2,12 @@ import { useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { getTasks, createTask, updateTask, deleteTask } from "../api/tasks";
 import type { Task } from "../types";
-import { ChevronLeft, ChevronRight, Plus, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Sparkles, Download } from "lucide-react";
 import { CardSkeleton } from "../components/Skeleton";
 import toast from "react-hot-toast";
 import { generateTaskDecomposition } from "../api/ai";
+import { downloadCalendarExport } from "../utils/calendar";
+import { SubtaskList, getTaskColorStyle } from "../components/SubtaskList";
 
 const statusLabel: Record<Task["status"], string> = {
     Pending: "In Progress",
@@ -49,9 +51,14 @@ export default function Planning() {
 
     // Modal state
     const [showModal, setShowModal] = useState(false);
-    const [editing, setEditing] = useState<Task | null>(null);
+    const [editing, setEditing] = useState<import("../types").Task | null>(null);
     const [form, setForm] = useState<FormState>(emptyForm);
     const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+    const [expandedTasks, setExpandedTasks] = useState<Record<number, boolean>>({});
+
+    const toggleExpand = (id: number) => {
+        setExpandedTasks(prev => ({ ...prev, [id]: !prev[id] }));
+    };
 
     const generateSubtasks = async () => {
         if (!form.title) {
@@ -264,9 +271,24 @@ export default function Planning() {
                                 {filtered.length}
                             </span>
                         </h3>
-                        <button onClick={openCreate} className="btn-primary py-1.5 px-3 text-sm flex items-center gap-1">
-                            <Plus size={16} /> Add Task
-                        </button>
+                        <div className="flex items-center gap-2">
+                            <button 
+                                onClick={() => {
+                                    if (!downloadCalendarExport(tasks)) {
+                                        toast.error("No tasks with deadlines to export!");
+                                    } else {
+                                        toast.success("Calendar exported successfully!");
+                                    }
+                                }} 
+                                className="p-1.5 text-muted hover:text-primary hover:bg-subtle rounded-md transition-colors"
+                                title="Export all tasks to Calendar (.ics)"
+                            >
+                                <Download size={18} />
+                            </button>
+                            <button onClick={openCreate} className="btn-primary py-1.5 px-3 text-sm flex items-center gap-1">
+                                <Plus size={16} /> Add Task
+                            </button>
+                        </div>
                     </div>
 
                     {loading ? (
@@ -286,7 +308,8 @@ export default function Planning() {
                                 <div
                                     key={task.id}
                                     className={`card border-l-4 ${borderClass[task.status]} hover:shadow-md transition-shadow cursor-pointer`}
-                                    onClick={() => openEdit(task)}
+                                    onClick={() => toggleExpand(task.id)}
+                                    style={getTaskColorStyle(task)}
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -299,12 +322,14 @@ export default function Planning() {
                                                     }`}
                                             />
                                             <div className="min-w-0">
-                                                <p className={`font-semibold text-primary truncate ${task.status === "Completed" ? "line-through text-muted" : ""}`}>
+                                                <p 
+                                                    onClick={(e) => { e.stopPropagation(); openEdit(task); }}
+                                                    className={`font-semibold text-primary w-fit hover:underline hover:text-accent transition-colors truncate ${task.status === "Completed" ? "line-through text-muted" : ""}`}
+                                                    title="Click to edit task"
+                                                >
                                                     {task.title}
                                                 </p>
-                                                {task.description && (
-                                                    <p className="text-sm text-secondary mt-1 truncate">{task.description}</p>
-                                                )}
+                                                <SubtaskList task={task} isExpanded={!!expandedTasks[task.id]} onUpdate={loadTasks} />
                                                 <div className="flex flex-wrap gap-2 mt-2 text-xs text-muted font-medium">
                                                     {task.startDate && (
                                                         <span className="bg-subtle px-2 py-1 rounded-md">From: {new Date(task.startDate).toLocaleDateString("en-US", { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>

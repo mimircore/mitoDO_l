@@ -229,8 +229,8 @@ function SubjectCard({ subject, onDelete, onUpdate, allTasks, onTasksChange }: {
                     <span className="text-lg font-black text-primary">{fin !== null ? fin.toFixed(2) : "\u2014"}</span>
                 </div>
                 <div className="text-xs shrink-0">
-                    {!admitted && cur > 0 && <span className="text-red-500 font-semibold">Not admitted (\u2264 5)</span>}
-                    {admitted && <span className="text-green-600 font-semibold">\u2713 Admitted</span>}
+                    {!admitted && cur > 0 && <span className="text-red-500 font-semibold">Not admitted (≤ 5)</span>}
+                    {admitted && <span className="text-green-600 font-semibold">✓ Admitted</span>}
                 </div>
             </div>
             <SubjectTasks subject={subject} allTasks={allTasks} onTasksChange={onTasksChange} />
